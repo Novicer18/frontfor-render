@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://blog-backend-full.onrender.com/api"
+export const API_BASE_URL = "https://blog-backend-full.onrender.com/api"
 
 export interface Article {
   id: number
@@ -8,6 +8,13 @@ export interface Article {
   published_date: string
   created_at: string
   updated_at: string | null
+}
+
+export interface CreateArticleInput {
+  title: string
+  content: string
+  tags?: string | null
+  published_date: string
 }
 
 export async function getArticles(): Promise<Article[]> {
@@ -44,4 +51,31 @@ export async function getArticleById(id: string): Promise<Article | null> {
   }
 
   return null
+}
+
+export async function createArticle(input: CreateArticleInput): Promise<Article> {
+  const res = await fetch(`/api/articles`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(input),
+    cache: "no-store",
+  })
+
+  const response = await res.json().catch(() => null)
+
+  if (!res.ok) {
+    const message =
+      response && typeof response === "object" && "message" in response
+        ? String((response as { message?: unknown }).message)
+        : "Failed to create article"
+    throw new Error(message)
+  }
+
+  if (response && response.success && response.data) {
+    return response.data as Article
+  }
+
+  throw new Error("Failed to create article")
 }

@@ -12,6 +12,12 @@ export function Header() {
             <Link href="/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
               Articles
             </Link>
+            <Link
+              href="/articles/new"
+              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              New Post
+            </Link>
             <Link href="/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
               About
             </Link>
